@@ -1,0 +1,162 @@
+.hero {
+  position: relative;
+  background-color: var(--bg-primary);
+  padding: 80px 20px 120px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 168, 76, .12) 0%, transparent 70%), var(--bg-primary);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 20px;
+  margin-bottom: 24px;
+  background: var(--bg-card);
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+/* საძიებო პანელი */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  padding: 12px;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.search-field {
+  flex: 1;
+  text-align: left;
+  padding: 0 12px;
+}
+
+.search-field .label {
+  display: block;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.search-field input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-white);
+  font-size: 14px;
+  outline: none;
+}
+
+.search-field input::placeholder {
+  color: var(--text-muted);
+}
+
+.arrow {
+  color: var(--text-tertiary);
+  font-size: 18px;
+}
+
+.search-btn {
+  background: var(--primary);
+  color: var(--bg-primary);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.search-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* პრომო სექცია ქვედა ნაწილისთვის */
+.features {
+  background: var(--bg-dark-section);
+  padding: 60px 20px;
+}
+
+.promo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 20px;
+  padding: 50px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.promo-card h2 {
+  color: var(--text-primary);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.promo-card p {
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.promo-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--bg-primary);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}

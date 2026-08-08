@@ -1,0 +1,82 @@
+<div class="trains-page-container" style="background: #0d1226; min-height: 100vh; padding: 30px 50px; color: #f0e6c8; font-family: sans-serif;">
+  
+  <div style="display: flex; gap: 40px; align-items: flex-start;">
+    
+    <aside style="width: 280px; display: flex; flex-direction: column; gap: 20px;">
+      
+      <div style="background: #131929; border: 1px solid #2a3350; border-radius: 12px; padding: 20px;">
+        <h3 style="font-size: 12px; letter-spacing: 1px; color: #b8a882; margin-bottom: 15px;">SEARCH</h3>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; font-size: 10px; color: #b8a882; margin-bottom: 5px; font-weight: bold;">TRAIN NUMBER</label>
+          <input type="text" [(ngModel)]="searchQuery" placeholder="e.g. Express, 101..." style="width: 100%; background: #111827; border: 1px solid #2a3350; border-radius: 6px; padding: 10px; color: #fff; outline: none;">
+        </div>
+        <button (click)="onSearch()" style="width: 100%; background: #c9a84c; color: #0a0e1a; font-weight: bold; border: none; border-radius: 6px; padding: 10px; cursor: pointer;">Search</button>
+      </div>
+
+      <div style="background: #131929; border: 1px solid #2a3350; border-radius: 12px; padding: 20px;">
+        <h3 style="font-size: 12px; letter-spacing: 1px; color: #b8a882; margin-bottom: 15px;">FILTER BY ROUTE</h3>
+        
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; font-size: 10px; color: #b8a882; margin-bottom: 5px; font-weight: bold;">FROM</label>
+          <select [(ngModel)]="fromQuery" style="width: 100%; background: #111827; border: 1px solid #2a3350; border-radius: 6px; padding: 10px; color: #fff; outline: none;">
+            <option value="">Any origin</option>
+            @for (station of stationsList; track station.id) {
+              <option [value]="station.name">{{ station.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; font-size: 10px; color: #b8a882; margin-bottom: 5px; font-weight: bold;">TO</label>
+          <select [(ngModel)]="toQuery" style="width: 100%; background: #111827; border: 1px solid #2a3350; border-radius: 6px; padding: 10px; color: #fff; outline: none;">
+            <option value="">Any destination</option>
+            @for (station of stationsList; track station.id) {
+              <option [value]="station.name">{{ station.name }}</option>
+            }
+          </select>
+        </div>
+
+        <button (click)="applyFilter()" style="width: 100%; background: #c9a84c; color: #0a0e1a; font-weight: bold; border: none; border-radius: 6px; padding: 10px; cursor: pointer; margin-bottom: 10px;">Apply Filter</button>
+        <button (click)="clearFilter()" style="width: 100%; background: transparent; color: #b8a882; border: none; padding: 5px; cursor: pointer;">Clear</button>
+      </div>
+
+    </aside>
+
+    <main style="flex: 1;">
+      <p style="color: #b8a882; font-size: 14px; margin-bottom: 20px;">{{ trainsList.length }} trains found</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        @for (train of trainsList; track train.id) {
+          <div style="background: #131929; border: 1px solid #2a3350; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;">
+            
+            <div style="height: 180px; width: 100%; overflow: hidden; position: relative;">
+              <img [src]="train.thumbnail" [alt]="train.name" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+            <div style="padding: 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span style="color: #c9a84c; font-weight: bold; font-size: 13px;">#{{ train.number }}</span>
+                  <span style="background: rgba(201, 168, 76, 0.15); color: #c9a84c; font-size: 11px; padding: 3px 8px; border-radius: 4px;">{{ train.coachesCount }} coaches</span>
+                </div>
+
+                <h3 style="font-size: 18px; color: #fff; margin-bottom: 15px; font-weight: 600;">{{ train.name }}</h3>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #1e2840; padding-top: 12px; margin-top: 10px;">
+                <span style="color: #b8a882; font-size: 12px;">
+                  👥 {{ train.totalSeats }} seats
+                </span>
+                <span style="color: #c9a84c; font-size: 16px;">›</span>
+              </div>
+            </div>
+
+          </div>
+        } @empty {
+          <p style="color: #f0e6c8; text-align: center; grid-column: 1 / -1; font-size: 16px; margin-top: 40px;">0 trains found</p>
+        }
+      </div>
+    </main>
+
+  </div>
+</div>

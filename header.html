@@ -1,0 +1,20 @@
+<header class="header-container">
+  <div class="logo">
+    <span class="train-icon">🚆</span> STEP TRAINS
+  </div>
+  
+  <nav class="nav-links">
+    <a routerLink="/home" routerLinkActive="active">{{ text.home }}</a>
+    <a routerLink="/trains" routerLinkActive="active">{{ text.trains }}</a>
+    <a routerLink="/profile" routerLinkActive="active">{{ text.profile }}</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="language-selector" (click)="switchLanguage()">
+      <span class="flag">🇬🇪</span>
+      <span class="lang-text">{{ currentLang }}</span>
+    </div>
+
+    <button class="sign-in-btn" routerLink="/login">{{ text.signIn }}</button>
+  </div>
+</header>

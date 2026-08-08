@@ -1,0 +1,32 @@
+<div class="train-detail-container" style="padding: 30px; color: #f3ebd8; max-width: 1000px; margin: 0 auto;">
+  <a routerLink="/trains" class="back-link" style="color: #c9a84c; text-decoration: none; display: inline-block; margin-bottom: 20px; font-weight: bold;">← Back to trains</a>
+
+  @if (train) {
+    <div class="detail-hero" style="display: flex; gap: 30px; background: #131929; padding: 25px; border-radius: 15px; border: 1px solid #2a3350;">
+      <div class="train-img-large" style="width: 400px; flex-shrink: 0;">
+        <img [src]="train.thumbnail" [alt]="train.name" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+      </div>
+
+      <div class="train-info-card" style="display: flex; flex-direction: column; justify-content: center;">
+        <span class="train-badge" style="background: #c9a84c; color: #0a0e1a; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 12px; width: fit-content;">TRAIN #{{ train.number }}</span>
+        <h1 style="font-size: 32px; margin: 15px 0; color: #fff;">{{ train.name }}</h1>
+        <div style="font-size: 14px; color: #b8a882; margin-bottom: 15px;">
+          {{ train.origin }} → {{ train.destination }}
+        </div>
+        
+        <div class="train-stats" style="display: flex; gap: 30px; margin-top: 10px;">
+          <div>
+            <span class="stat-label" style="font-size: 11px; color: #b8a882; display: block;">COACHES</span>
+            <span class="stat-value" style="font-size: 20px; font-weight: bold; color: #fff;">{{ train.coachesCount }}</span>
+          </div>
+          <div>
+            <span class="stat-label" style="font-size: 11px; color: #b8a882; display: block;">TOTAL SEATS</span>
+            <span class="stat-value" style="font-size: 20px; font-weight: bold; color: #fff;">{{ train.totalSeats }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <p style="color: #fff;">Loading train details...</p>
+  }
+</div>

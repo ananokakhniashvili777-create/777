@@ -1,0 +1,68 @@
+<div class="hero">
+  <div class="hero__bg"></div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="badge">STEP TRAINS</div>
+      <h1>Travel Smarter,<br>Journey Farther</h1>
+      <p>Search thousands of train routes and book your seats in seconds.</p>
+      
+      <div class="search-box">
+        <div class="search-field" style="position: relative;">
+          <span class="label">FROM</span>
+          <input type="text" [(ngModel)]="fromQuery" (input)="onFromInput()" placeholder="Origin city or station">
+          
+          <ul *ngIf="filteredFrom.length > 0" class="dropdown-list">
+            <li *ngFor="let station of filteredFrom" (click)="selectFrom(station)">{{ station }}</li>
+          </ul>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="search-field" style="position: relative;">
+          <span class="label">TO</span>
+          <input type="text" [(ngModel)]="toQuery" (input)="onToInput()" placeholder="Destination city or station">
+          
+          <ul *ngIf="filteredTo.length > 0" class="dropdown-list">
+            <li *ngFor="let station of filteredTo" (click)="selectTo(station)">{{ station }}</li>
+          </ul>
+        </div>
+
+        <button class="search-btn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="features">
+  <div class="container">
+    <div class="promo-card">
+      <h2>Ready to book your journey?</h2>
+      <p>Browse all available trains and schedules, then choose your seat.</p>
+      <div class="promo-actions">
+        <button routerLink="/trains" class="btn-primary">Browse Trains</button>
+        <button routerLink="/profile" class="btn-secondary">My Bookings</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ai-assistant-section">
+  <div class="container">
+    <div class="ai-card">
+      <h3>🤖 Step Trains AI Assistant</h3>
+      <p>Ask anything about routes, schedules, or stations:</p>
+      
+      <div class="ai-input-group">
+        <input type="text" [(ngModel)]="aiPrompt" placeholder="e.g., Tell me about Tbilisi to Batumi train...">
+        <button (click)="askAi()" class="btn-primary">Ask AI</button>
+      </div>
+
+      <div *ngIf="aiResponse" class="ai-response-box">
+        <strong>AI:</strong> {{ aiResponse }}
+      </div>
+    </div>
+  </div>
+</section>
